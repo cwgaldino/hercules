@@ -483,8 +483,8 @@
             <div class="settings-menu-list" id="settingsMenuList">
                 <button class="settings-menu-btn" data-modal="start_alarm">Start Alarm</button>
                 <button class="settings-menu-btn" data-modal="stop_alarm">Stop Alarm</button>
-                <button class="settings-menu-btn" data-modal="continuos_alarm">Continuous Alarm</button>
-                <button class="settings-menu-btn" data-modal="timer">Time Settings</button>
+                <button class="settings-menu-btn" data-modal="continuous_alarm">Continuous Alarm</button>
+                <button class="settings-menu-btn" data-modal="timer">Timer Settings</button>
                 <button class="settings-menu-btn" data-modal="text">Text Settings</button>
                 <button class="settings-menu-btn" data-modal="hr">HR Settings</button>
                 <button class="settings-menu-btn" data-modal="general">General Settings</button>
@@ -659,9 +659,91 @@
     </div>
 
     <!-- ----------------------------------------------------------------------
+    CONTINUOUS ALARM MODAL
+    ----------------------------------------------------------------------- -->
+    <div class="modal" id="modal_settings_continuous_alarm">
+        <div class="modal-content">
+            <h3>Continuous alarm settings</h3>
+
+            <div class="session-settings">
+                <h4>Audio Alert (Beep)</h4>
+
+                <div class="row-switcher">
+                    <span>On/Off</span>
+                    <label class="switch"> <input type="checkbox" id="toggleAudioContinuous" onchange="currentState.audio.continuous.isEnabled = this.checked"><span class="slider-switch"></span></label>
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Volume</label><span id="sliderLabelAudioContinuousVolume">100%</span></div>
+                    <input type="range" id="sliderAudioContinuousVolume" min="0" max="100" oninput="elements.settings.continuous_alarm.audio.volumeLabel.innerText = this.value + '%'; currentState.audio.continuous.volume = this.value;">
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Duration</label><span id="sliderLabelAudioContinuousDuration">2s</span></div>
+                    <input type="range" id="sliderAudioContinuousDuration" min="1" max="5" oninput="elements.settings.continuous_alarm.audio.durationLabel.innerText = this.value + 's'; currentState.audio.continuous.duration = this.value;">
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Frequency</label><span id="sliderLabelAudioContinuousFrequency">2Hz</span></div>
+                    <input type="range" id="sliderAudioContinuousFrequency" min="300" max="1000" oninput="elements.settings.continuous_alarm.audio.frequencyLabel.innerText = this.value + 'Hz'; currentState.audio.continuous.frequency = this.value;">
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Pulse Interval</label><span id="sliderLabelAudioContinuousPulseInterval">2ms</span></div>
+                    <input type="range" id="sliderAudioContinuousPulseInterval" min="0" max="1000" oninput="elements.settings.continuous_alarm.audio.pulseIntervalLabel.innerText = this.value + 'ms'; currentState.audio.continuous.pulseInterval = this.value;">
+                </div>
+            </div>
+
+            <div class="session-settings">
+                <h4>Voice Alert</h4>
+
+                <div class="row-switcher">
+                    <span>On/Off</span>
+                    <label class="switch"> <input type="checkbox" id="toggleVoiceContinuous" onchange="currentState.voice.continuous.isEnabled = this.checked"><span class="slider-switch"></span></label>
+                </div>
+
+                <div class="row-text"><label for="voicePhrase">Voice Phrase:</label><input type="text" id="textVoiceContinuousPhrase" value="Rest over" onchange="currentState.voice.continuous.phrase = this.value"></div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Volume</label><span id="sliderLabelVoiceContinuousVolume">100%</span></div>
+                    <input type="range" id="sliderVoiceContinuousVolume" min="0" max="100" oninput="elements.settings.continuous_alarm.voice.volumeLabel.innerText = this.value + '%'; currentState.voice.continuous.volume = this.value;">
+                </div>
+            </div>
+
+            <div class="session-settings">
+                <h4>Visual Alert</h4>
+
+                <div class="row-switcher">
+                    <span>On/Off</span>
+                    <label class="switch"> <input type="checkbox" id="toggleVisualContinuous" onchange="currentState.visual.continuous.isEnabled = this.checked"><span class="slider-switch"></span></label>
+                </div>
+
+                <div class="row-picker">
+                    <div class="row-pickerWrapper"><input type="color" id="pickerColor1Continuous" value="#ffffff" onchange="currentState.visual.continuous.color1 = this.value"><span>1</span></div>
+                    <div class="row-pickerWrapper"><input type="color" id="pickerColor2Continuous" value="#ff3b30" onchange="currentState.visual.continuous.color2 = this.value"><span>2</span></div>
+                </div>     
+                
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Duration</label><span id="sliderLabelVisualContinuousDuration">2s</span></div>
+                    <input type="range" id="sliderVisualContinuousDuration" min="1" max="5" oninput="elements.settings.continuous_alarm.visual.durationLabel.innerText = this.value + 's'; currentState.visual.continuous.duration = this.value;">
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Speed</label><span id="sliderLabelVisualContinuousSpeed">3ms</span></div>
+                    <input type="range" id="sliderVisualContinuousSpeed" min="1" max="10" oninput="elements.settings.continuous_alarm.visual.speedLabel.innerText = this.value + 'ms'; currentState.visual.continuous.speed = this.value;">
+                </div>
+            </div>
+
+            <button class="button2" id="button_test_continuous_alarm" style="width:100%; margin-bottom: 10px;">Test Alert</button>
+            <button class="button4" id="button_close_continuous_alarm" style="width:100%;">Close</button>
+
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------------
     TIMER PANEL 
     ----------------------------------------------------------------------- -->
-    <div class="modal" id="modal_settings_time">
+    <div class="modal" id="modal_settings_timer">
         <div class="modal-content">
             <h3>Timer Settings</h3>
 
@@ -671,33 +753,19 @@
                 
                 <div class="row-switcher"> 
                     <span>Enable continuous mode</span>
-                    <label class="switch"> <input type="checkbox" id="toggleContinuosMode" onchange="currentState.continuos.isEnabled = this.checked"><span class="slider-switch"></span></label>
+                    <label class="switch"> <input type="checkbox" id="toggleContinuousMode" onchange="currentState.continuous.isEnabled = this.checked"><span class="slider-switch"></span></label>
                 </div>
 
                 <div class="row-slider">
-                    <div class="row-sliderLabel"><span>Time before starting</span><span id="sliderLabelTimeBeforeStart">5s</span></div>
-                    <input type="range" id="sliderTimeBeforeStart" min="0" max="300" value="40" oninput="elements.sliderLabelTimeBeforeStart.innerText = this.value + 's'; currentState.continuos.timeBeforeStart = this.value;">
-                </div>
-
-                <div class="row-switcher">    
-                    <span>Use audio in continuos mode</span>
-                    <label class="switch"> <input type="checkbox" id="toggleAudioContinuos" onchange="currentState.continuos.useAudio = this.checked"><span class="slider-switch"></span></label>
-                </div>
-
-                <div class="row-switcher">    
-                    <span>Use voice in continuos mode</span>
-                    <label class="switch"> <input type="checkbox" id="toggleVoiceContinuos" onchange="currentState.continuos.useVoice = this.checked"><span class="slider-switch"></span></label>
+                    <div class="row-sliderLabel"><span>Countdown</span><span id="sliderLabelCountdown">5s</span></div>
+                    <input type="range" id="sliderCountdown" min="0" max="60" value="5" oninput="elements.settings.timer.countdownLabel.innerText = this.value + 's'; currentState.continuous.countdown = this.value;">
                 </div>
 
                 <div class="row-switcher">    
                     <span>Say outloud the time lenght of the next interval</span>
-                    <label class="switch"> <input type="checkbox" id="toggleVoice2Continuos" onchange="currentState.continuos.useVoice2 = this.checked"><span class="slider-switch"></span></label>
+                    <label class="switch"> <input type="checkbox" id="toggleVoice2Continuous" onchange="currentState.continuous.useVoice2 = this.checked"><span class="slider-switch"></span></label>
                 </div>
 
-                <div class="row-switcher">    
-                    <span>Use visual in continuos mode</span>
-                    <label class="switch"> <input type="checkbox" id="toggleVisualContinuos" onchange="currentState.continuos.useVisual = this.checked"><span class="slider-switch"></span></label>
-                </div>
             </div>
             <!-- ------------- --- ------------- -->
 
@@ -705,23 +773,23 @@
                 <h4>Buttons preset values (5s - 300s)</h4>
                 <div class="row-slider">
                     <div class="row-sliderLabel"><span>Preset 1:</span><span id="sliderLabelPreset1">40s</span></div>
-                    <input type="range" id="sliderPreset1" min="5" max="300" value="40" oninput="elements.sliderLabelPreset[1].innerText = this.value + 's'; currentState.presets[1] = this.value;">
+                    <input type="range" id="sliderPreset1" min="5" max="300" value="40" oninput="elements.settings.timer.sliderLabelPreset[1].innerText = this.value + 's'; currentState.presets[1] = this.value;">
                 </div>
                 <div class="row-slider">
                     <div class="row-sliderLabel"><span>Preset 2:</span><span id="sliderLabelPreset2">60s</span></div>
-                    <input type="range" id="sliderPreset2" min="5" max="300" value="60" oninput="elements.sliderLabelPreset[2].innerText = this.value + 's'; currentState.presets[2] = this.value;">
+                    <input type="range" id="sliderPreset2" min="5" max="300" value="60" oninput="elements.settings.timer.sliderLabelPreset[2].innerText = this.value + 's'; currentState.presets[2] = this.value;">
                 </div>
                 <div class="row-slider">
                     <div class="row-sliderLabel"><span>Preset 3:</span><span id="sliderLabelPreset3">90s</span></div>
-                    <input type="range" id="sliderPreset3" min="5" max="300" value="90" oninput="elements.sliderLabelPreset[3].innerText = this.value + 's'; currentState.presets[3] = this.value;">
+                    <input type="range" id="sliderPreset3" min="5" max="300" value="90" oninput="elements.settings.timer.sliderLabelPreset[3].innerText = this.value + 's'; currentState.presets[3] = this.value;">
                 </div>
                 <div class="row-slider">
                     <div class="row-sliderLabel"><span>Preset 4:</span><span id="sliderLabelPreset4">120s</span></div>
-                    <input type="range" id="sliderPreset4" min="5" max="300" value="120" oninput="elements.sliderLabelPreset[4].innerText = this.value + 's'; currentState.presets[4] = this.value;">
+                    <input type="range" id="sliderPreset4" min="5" max="300" value="120" oninput="elements.settings.timer.sliderLabelPreset[4].innerText = this.value + 's'; currentState.presets[4] = this.value;">
                 </div>
             </div>
 
-            <button class="button4" style="width:100%;" onclick="closeTimer()">Save & Close</button>
+            <button class="button4" id="button_close_timer" style="width:100%;">Close</button>
 
         </div>
     </div>
@@ -729,7 +797,7 @@
 
 
     <script>
-        localStorage.clear()
+        // localStorage.clear()
 
         // ====================================================================
         // ELEMENTS
@@ -806,10 +874,57 @@
                         color1:        document.getElementById(`pickerColor1Stop`),
                         color2:        document.getElementById(`pickerColor2Stop`),
                     }
+                },
+                continuous_alarm: {
+                    modal: document.getElementById('modal_settings_continuous_alarm'),
+                    button_test:  document.getElementById('button_test_continuous_alarm'),
+                    button_close: document.getElementById('button_close_continuous_alarm'),
+                    audio:{
+                        toggle:             document.getElementById(`toggleAudioContinuous`),
+                        volume:             document.getElementById(`sliderAudioContinuousVolume`),
+                        volumeLabel:        document.getElementById(`sliderLabelAudioContinuousVolume`),
+                        duration:           document.getElementById(`sliderAudioContinuousDuration`),
+                        durationLabel:      document.getElementById(`sliderLabelAudioContinuousDuration`),
+                        frequency:          document.getElementById(`sliderAudioContinuousFrequency`),
+                        frequencyLabel:     document.getElementById(`sliderLabelAudioContinuousFrequency`),
+                        pulseInterval:      document.getElementById(`sliderAudioContinuousPulseInterval`),
+                        pulseIntervalLabel: document.getElementById(`sliderLabelAudioContinuousPulseInterval`),
+                    },
+                    voice: {
+                        toggle:      document.getElementById(`toggleVoiceContinuous`),
+                        volume:      document.getElementById(`sliderVoiceContinuousVolume`),
+                        volumeLabel: document.getElementById(`sliderLabelVoiceContinuousVolume`),
+                        phrase:      document.getElementById(`textVoiceContinuousPhrase`)
+                    },
+                    visual: {
+                        toggle:        document.getElementById(`toggleVisualContinuous`),
+                        duration:      document.getElementById(`sliderVisualContinuousDuration`),
+                        durationLabel: document.getElementById(`sliderLabelVisualContinuousDuration`),
+                        speed:         document.getElementById(`sliderVisualContinuousSpeed`),
+                        speedLabel:    document.getElementById(`sliderLabelVisualContinuousSpeed`),
+                        color1:        document.getElementById(`pickerColor1Continuous`),
+                        color2:        document.getElementById(`pickerColor2Continuous`),
+                    }
+                },
+                timer: {
+                    modal:       document.getElementById('modal_settings_timer'),
+                    button_close: document.getElementById('button_close_timer'),
+                    toggle:      document.getElementById('toggleContinuousMode'),
+                    useVoice2:   document.getElementById('toggleVoice2Continuous'),
+                    countdown:      document.getElementById('sliderCountdown'),
+                    countdownLabel: document.getElementById(`sliderLabelCountdown`),
+                    sliderPreset:      {1: document.getElementById('sliderPreset1'), 
+                                        2: document.getElementById('sliderPreset2'), 
+                                        3: document.getElementById('sliderPreset3'), 
+                                        4: document.getElementById('sliderPreset4')},
+                    sliderLabelPreset: {1: document.getElementById('sliderLabelPreset1'), 
+                                        2: document.getElementById('sliderLabelPreset2'), 
+                                        3: document.getElementById('sliderLabelPreset3'), 
+                                        4: document.getElementById('sliderLabelPreset4')},
                 }
             },
 
-            buttonTimer:    document.getElementById('buttonTimer'),
+            // buttonTimer:    document.getElementById('buttonTimer'),
             
             // HR
             buttonHR:       document.getElementById('buttonHR'),
@@ -828,26 +943,6 @@
                                 2: document.getElementById('buttonPreset2'), 
                                 3: document.getElementById('buttonPreset3'), 
                                 4: document.getElementById('buttonPreset4')},
-            sliderPreset:      {1: document.getElementById('sliderPreset1'), 
-                                2: document.getElementById('sliderPreset2'), 
-                                3: document.getElementById('sliderPreset3'), 
-                                4: document.getElementById('sliderPreset4')},
-            sliderLabelPreset: {1: document.getElementById('sliderLabelPreset1'), 
-                                2: document.getElementById('sliderLabelPreset2'), 
-                                3: document.getElementById('sliderLabelPreset3'), 
-                                4: document.getElementById('sliderLabelPreset4')},
-            
-            // ------------- new ------------- 
-            continuos: {
-                toggle:      document.getElementById('toggleContinuosMode'),
-                slider:      document.getElementById('sliderTimeBeforeStart'),
-                sliderLabel: document.getElementById('sliderLabelTimeBeforeStart'),
-                useAudio:    document.getElementById('toggleAudioContinuos'),
-                useVoice:    document.getElementById('toggleVoiceContinuos'),
-                useVoice2:   document.getElementById('toggleVoice2Continuos'),
-                useVisual:   document.getElementById('toggleVisualContinuos'),
-            },
-            // ------------- --- ------------- 
         };
         // localStorage.clear();  // reset localStorage for testing
 
@@ -880,6 +975,13 @@
                     duration: 2,
                     frequency: 880,
                     pulseInterval: 550,
+                },
+                continuous: {
+                    isEnabled: true,
+                    volume: 100,
+                    duration: 2,
+                    frequency: 880,
+                    pulseInterval: 550,
                 }
             },
 
@@ -890,6 +992,11 @@
                     phrase: 'rest start',
                 },
                 stop: {
+                    isEnabled: true,
+                    volume: 100,
+                    phrase: 'rest over',
+                },
+                continuous: {
                     isEnabled: true,
                     volume: 100,
                     phrase: 'rest over',
@@ -910,16 +1017,21 @@
                     speed: 3,
                     color1: "#ffffff",
                     color2: "#ff3b30",
+                },
+                continuous: {
+                    isEnabled: true,
+                    duration: 2,
+                    speed: 3,
+                    color1: "#ffffff",
+                    color2: "#ff3b30",
                 }
             },
 
             // timer
-            continuos: {
+            continuous: {
                 isEnabled: false,
-                timeBeforeStart: 5,
-                useAudio: true,
-                useVoice: false,
-                useVisual: true,
+                countdown: 5,
+                useVoice2: false,
                 indexes: [],
             },
             presets: { 1: 40, 2: 60, 3: 90, 4: 120 },
@@ -936,17 +1048,27 @@
 
             // rest timer
             for (let i = 1; i <= 4; i++) elements.buttonPreset[i].innerText      = currentState.presets[i] + 's';
-            for (let i = 1; i <= 4; i++) elements.sliderLabelPreset[i].innerText = currentState.presets[i] + 's';
-            for (let i = 1; i <= 4; i++) elements.sliderPreset[i].value          = currentState.presets[i];
+            for (let i = 1; i <= 4; i++) elements.settings.timer.sliderLabelPreset[i].innerText = currentState.presets[i] + 's';
+            for (let i = 1; i <= 4; i++) elements.settings.timer.sliderPreset[i].value          = currentState.presets[i];
+            elements.textHRDisplay.textContent = "aaaa";
+            if (currentState.continuous.isEnabled) {
+                elements.buttonRest.innerText = "Start";
+                timeRemainingSeconds = 0;
+
+                currentState.continuous.indexes.forEach((btnIndex, stepOrder) => {
+                    elements.buttonPreset[btnIndex].classList.add(`selected-step-${stepOrder + 1}`);
+                });
+            } else {
+                elements.buttonRest.innerText = "Rest";
+                timeRemainingSeconds = currentState.presets[currentState.presetIndex];
+                elements.buttonPreset[currentState.presetIndex].classList.add('selected-preset');
+            }
             
             // ------------- new ------------- 
-            elements.continuos.toggle.checked    = currentState.continuos.isEnabled;
-            elements.continuos.slider.value      = currentState.continuos.timeBeforeStart;
-            elements.continuos.sliderLabel.innerText = currentState.continuos.timeBeforeStart + 's';
-            elements.continuos.useAudio.checked  = currentState.continuos.useAudio;
-            elements.continuos.useVoice.checked  = currentState.continuos.useVoice;
-            elements.continuos.useVoice2.checked = currentState.continuos.useVoice2;
-            elements.continuos.useVisual.checked = currentState.continuos.useVisual;            
+            elements.settings.timer.toggle.checked           = currentState.continuous.isEnabled;
+            elements.settings.timer.countdown.value          = currentState.continuous.countdown;
+            elements.settings.timer.countdownLabel.innerText = currentState.continuous.countdown + 's';
+            elements.settings.timer.useVoice2.checked        = currentState.continuous.useVoice2;
             // ------------- --- ------------- 
 
             // block
@@ -1003,6 +1125,29 @@
             elements.settings.stop_alarm.visual.color1.value             = currentState.visual.stop.color1;
             elements.settings.stop_alarm.visual.color2.value             = currentState.visual.stop.color2;
 
+
+            elements.settings.continuous.audio.toggle.checked               = currentState.audio.continuous.isEnabled;
+            elements.settings.continuous.audio.volume.value                 = currentState.audio.continuous.volume;
+            elements.settings.continuous.audio.volumeLabel.innerText        = currentState.audio.continuous.volume + '%';
+            elements.settings.continuous.audio.duration.value               = currentState.audio.continuous.duration;
+            elements.settings.continuous.audio.durationLabel.innerText      = currentState.audio.continuous.duration + 's';
+            elements.settings.continuous.audio.frequency.value              = currentState.audio.continuous.frequency;
+            elements.settings.continuous.audio.frequencyLabel.innerText     = currentState.audio.continuous.frequency + 'Hz';
+            elements.settings.continuous.audio.pulseInterval.value          = currentState.audio.continuous.pulseInterval;
+            elements.settings.continuous.audio.pulseIntervalLabel.innerText = currentState.audio.continuous.pulseInterval + 'ms';
+
+            elements.settings.continuous.voice.toggle.checked        = currentState.voice.continuous.isEnabled;
+            elements.settings.continuous.voice.volume.value          = currentState.voice.continuous.volume;
+            elements.settings.continuous.voice.volumeLabel.innerText = currentState.voice.continuous.volume + '%';
+            elements.settings.continuous.voice.phrase.value          = currentState.voice.continuous.phrase;
+
+            elements.settings.continuous.visual.toggle.checked           = currentState.visual.continuous.isEnabled;
+            elements.settings.continuous.visual.duration.value           = currentState.visual.continuous.duration;
+            elements.settings.continuous.visual.durationLabel.innerText  = currentState.visual.continuous.duration + 's';
+            elements.settings.continuous.visual.speed.value              = currentState.visual.continuous.speed;
+            elements.settings.continuous.visual.speedLabel.innerText     = currentState.visual.continuous.speed + 'ms';
+            elements.settings.continuous.visual.color1.value             = currentState.visual.continuous.color1;
+            elements.settings.continuous.visual.color2.value             = currentState.visual.continuous.color2;
 
             // functions
             selectPreset(currentState.presetIndex);
@@ -1125,6 +1270,15 @@
         // SETTINGS LOGIC
         // ====================================================================
         function open_settings_menu() {
+            // 1. Safely stop any running timer
+            if (isCountingDown) {
+                clearInterval(countdownInterval); // Stops the 1-second countdown clock
+                isCountingDown = false;           // Resets your state flag
+                continuousStepPosition = 0; // Resets the step position for continuous mode
+                for (let i = 1; i <= 4; i++) elements.buttonPreset[i].classList.remove('running-step');
+                stopAllAlerts();   
+            }
+
             elements.settings.modal.style.display = 'flex';
         }
 
@@ -1141,12 +1295,14 @@
         function close_selected_settings_submodal(sectionKey) {
             // if (typeof stopAllAlerts === 'function') stopAllAlerts();
             saveState();
+            if (sectionKey === 'timer') {
+                closeTimer();
+            }
             elements.settings[sectionKey].modal.style.display = 'none';
-            open_settings_menu(); // Remove this line if you prefer going straight back to the main screen
+            // open_settings_menu(); // Remove this line if you prefer going straight back to the main screen
         }
 
 
-        
         // ====================================================================
         // EVENT LISTENERS 
         // ====================================================================
@@ -1163,23 +1319,40 @@
             if (btn && btn.dataset.modal) {open_selected_settings_submodal(btn.dataset.modal);}
         });
 
-        // Start Alarm
+        // Open Start Alarm
         elements.settings.start_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('start_alarm'));
         elements.settings.start_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.start_alarm.modal) close_selected_settings_submodal('start_alarm');});
 
-        // Stop Alarm
+        // Open Stop Alarm
         elements.settings.stop_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('stop_alarm'));
         elements.settings.stop_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.stop_alarm.modal) close_selected_settings_submodal('stop_alarm');});
 
-        // Timer (calls your custom closeTimer cleanup before/instead of standard close)
-        // elements.settings.timer.button_close.addEventListener('click', closeTimer);
-        // elements.settings.timer.modal.addEventListener('click', (e) => {if (e.target === elements.settings.timer.modal) closeTimer();});
+        // Open Continuous Alarm
+        elements.settings.continuous_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('continuous_alarm'));
+        elements.settings.continuous_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.continuous_alarm.modal) close_selected_settings_submodal('continuous_alarm');});
+
+        // Open Timer
+        elements.settings.timer.button_close.addEventListener('click', () => close_selected_settings_submodal('timer'));
+        elements.settings.timer.modal.addEventListener('click', (e) => {if (e.target === elements.settings.timer.modal) close_selected_settings_submodal('timer');});
+
+        // Update the main bottom preset button label
+        // for (let i = 1; i <= 4; i++) {
+        //     elements.settings.timer.sliderPreset[i].addEventListener('input', (event) => {
+        //         const newValue = Number(event.target.value);
+        //         elements.buttonPreset[i].innerText = `${newValue}s`;
+
+        //         // Update state (and current countdown value if this preset is active)
+        //         if (!isCountingDown && !currentState.continuous.isEnabled && currentState.presetIndex === i) {
+        //             timeRemainingSeconds = newValue;
+        //         }
+        //     });
+        // }
 
 
 
-        elements.textHRDisplay.textContent = "Initialization...";
 
-        
+        // elements.textHRDisplay.textContent = "Initialization...";
+
 
         // Save state when text changes
         elements.main.textbox.addEventListener('input', () => {
@@ -1188,10 +1361,10 @@
             saveState();
         });
 
-        // timer settings button
-        elements.buttonTimer.addEventListener('click', () => {
-            toggleModal('modalTimer', true)
-        });
+        // // timer settings button
+        // elements.buttonTimer.addEventListener('click', () => {
+        //     toggleModal('modalTimer', true)
+        // });
 
         // reset dropdown if scroll text (DID NOT WORK)
         // let scrollDebounce;
@@ -1373,13 +1546,13 @@
         // TIMER LOGIC
         // ====================================================================
         let timeRemainingSeconds = currentState.presets[currentState.presetIndex];
-        let continuousStepPosition = 0; // Tracks position inside currentState.continuos.indexes
+        let continuousStepPosition = 0; // Tracks position inside currentState.continuous.indexes
         let isCountingDown = false;
         let countdownInterval = null;
         function closeTimer() {
 
             // save state
-            saveState();
+            // saveState();
 
             // 1. Safely stop any running timer
             if (isCountingDown) {
@@ -1396,7 +1569,7 @@
             }
 
             // 3. Configure UI based on Continuous Mode vs. Single Rest Mode
-            if (currentState.continuos.isEnabled) {
+            if (currentState.continuous.isEnabled) {
                 elements.buttonRest.innerText = "Start";
                 timeRemainingSeconds = 0;
                 
@@ -1406,7 +1579,7 @@
                 }
 
                 // Apply a distinct color class based on sequence order (1st, 2nd, 3rd, 4th)
-                currentState.continuos.indexes.forEach((btnIndex, stepOrder) => {
+                currentState.continuous.indexes.forEach((btnIndex, stepOrder) => {
                     elements.buttonPreset[btnIndex].classList.add(`selected-step-${stepOrder + 1}`);
                 });
 
@@ -1419,27 +1592,27 @@
             }
 
             // 4. Close the modal
-            document.getElementById("modalTimer").style.display = false ? 'flex' : 'none';
+            // document.getElementById("modalTimer").style.display = false ? 'flex' : 'none';
         }
 
         function selectPreset(index) {
             if (isCountingDown) return; // Lock selections while timer is running
-            if (currentState.continuos.isEnabled) {
-                if (currentState.continuos.indexes.includes(index)) {
+            if (currentState.continuous.isEnabled) {
+                if (currentState.continuous.indexes.includes(index)) {
                     // Already in the array -> remove it
-                    currentState.continuos.indexes = currentState.continuos.indexes.filter(item => item !== index);
+                    currentState.continuous.indexes = currentState.continuous.indexes.filter(item => item !== index);
                 } else {
                     // Not in the array -> append it
-                    currentState.continuos.indexes.push(index);
+                    currentState.continuous.indexes.push(index);
                 }
-                // highlight the selected preset buttons based on the currentState.continuos.indexes
+                // highlight the selected preset buttons based on the currentState.continuous.indexes
                 // Clear all single and multi-step highlights first
                 for (let i = 1; i <= 4; i++) {
                     elements.buttonPreset[i].classList.remove('selected-preset', 'selected-step-1', 'selected-step-2', 'selected-step-3', 'selected-step-4');
                 }
 
                 // Apply a distinct color class based on sequence order (1st, 2nd, 3rd, 4th)
-                currentState.continuos.indexes.forEach((btnIndex, stepOrder) => {
+                currentState.continuous.indexes.forEach((btnIndex, stepOrder) => {
                     elements.buttonPreset[btnIndex].classList.add(`selected-step-${stepOrder + 1}`);
                 });
 
@@ -1458,7 +1631,7 @@
 
         function startRestCountdown() {
             // elements.textHRDisplay.textContent = "here";
-            if (currentState.continuos.isEnabled) {
+            if (currentState.continuous.isEnabled) {
                  // 1. STOP if already running
                 if (isCountingDown) {
                     clearInterval(countdownInterval);
@@ -1471,7 +1644,7 @@
                 }
 
                 // 2. Guard against starting with 0 buttons selected
-                if (currentState.continuos.indexes.length === 0) {
+                if (currentState.continuous.indexes.length === 0) {
                     elements.buttonRest.innerText = "Select presets first!";
                     setTimeout(() => {
                         if (!isCountingDown) elements.buttonRest.innerText = "Start";
@@ -1512,7 +1685,7 @@
         }
 
         function runContinuousStep(stepCount=0) {
-            const sequence = currentState.continuos.indexes;
+            const sequence = currentState.continuous.indexes;
             const activePresetIndex = sequence[continuousStepPosition];
             timeRemainingSeconds = currentState.presets[activePresetIndex];
 
@@ -1535,7 +1708,7 @@
                     triggerStopAlert() 
 
                     // Voice announcement (e.g., "40 seconds")
-                    if (currentState.continuos.useVoice2 && 'speechSynthesis' in window) {
+                    if (currentState.continuous.useVoice2 && 'speechSynthesis' in window) {
                         window.speechSynthesis.cancel();
                         const utterance = new SpeechSynthesisUtterance(`${currentState.presets[sequence[continuousStepPosition]]} seconds`);
                         utterance.volume = (currentState.voice?.start?.volume ?? 100) / 100;
@@ -1575,7 +1748,7 @@
             const audioDuration      = parseInt(currentState.audio.stop.duration, 10) || 3;
             const audioFrequency     = parseInt(currentState.audio.stop.frequency, 10);
             const audioPulseInterval = parseInt(currentState.audio.stop.pulseInterval, 10);
-            if (currentState.continuos.isEnabled && !currentState.continuos.useAudio) {
+            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
                 if (currentState.audio.stop.isEnabled) audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
             } else {
                 if (currentState.audio.stop.isEnabled) audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
@@ -1583,7 +1756,7 @@
 
             const voicePhrase = currentState.voice.stop.phrase || "Rest stop";
             const voiceVolume = parseInt(currentState.voice.stop.volume, 10) / 100;
-            if (currentState.continuos.isEnabled && !currentState.continuos.useAudio) {
+            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
                 if (currentState.voice.stop.isEnabled) voiceAlert(voicePhrase, voiceVolume);
             } else {
                 if (currentState.voice.stop.isEnabled) voiceAlert(voicePhrase, voiceVolume);
@@ -1593,7 +1766,7 @@
             const visualColor2    = currentState.visual.stop.color2
             const visualFrequency = currentState.visual.stop.speed
             const visualDuration  = currentState.visual.stop.duration
-            if (currentState.continuos.isEnabled && !currentState.continuos.useAudio) {
+            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
                 if (currentState.visual.stop.isEnabled) visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
             } else {
                 if (currentState.visual.stop.isEnabled) visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
@@ -1701,10 +1874,10 @@
         // ====================================================================
         // INITIALIZATION 
         // ====================================================================
-        elements.textHRDisplay.textContent = "Initialization...";
+        // elements.textHRDisplay.textContent = "Initialization...";
         applyState()
         parseWorkoutHeaders()
-        elements.textHRDisplay.textContent = "Initialized.";
+        // elements.textHRDisplay.textContent = "Initialized.";
 
     </script>
 </body>
