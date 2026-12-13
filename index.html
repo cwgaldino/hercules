@@ -450,7 +450,6 @@
 
             <!-- <button id="buttonSettings" class="button1" onclick="toggleModal('modalSettings', true)">⚙️</button> -->
             <button id="buttonSettings" class="button1">⚙️</button>
-            <button id="buttonTimer"    class="button1">⏰</button>
             <button id="buttonHR"       class="button1">❤️</button>
 
             <div class="top-right-bottom">
@@ -711,6 +710,20 @@
             </div>
 
             <div class="session-settings">
+                <h4>Say duration of next interval</h4>
+
+                <div class="row-switcher">
+                    <span>On/Off</span>
+                    <label class="switch"> <input type="checkbox" id="toggleVoice2Continuous" onchange="currentState.voice.continuous.useVoice2 = this.checked"><span class="slider-switch"></span></label>
+                </div>
+
+                <div class="row-slider">
+                    <div class="row-sliderLabel"><label>Volume</label><span id="sliderLabelVoice2ContinuousVolume">100%</span></div>
+                    <input type="range" id="sliderVoice2ContinuousVolume" min="0" max="100" oninput="elements.settings.continuous_alarm.voice.volume2Label.innerText = this.value + '%'; currentState.voice.continuous.volume2 = this.value;">
+                </div>
+            </div>
+
+            <div class="session-settings">
                 <h4>Visual Alert</h4>
 
                 <div class="row-switcher">
@@ -760,12 +773,6 @@
                     <div class="row-sliderLabel"><span>Countdown</span><span id="sliderLabelCountdown">5s</span></div>
                     <input type="range" id="sliderCountdown" min="0" max="60" value="5" oninput="elements.settings.timer.countdownLabel.innerText = this.value + 's'; currentState.continuous.countdown = this.value;">
                 </div>
-
-                <div class="row-switcher">    
-                    <span>Say outloud the time lenght of the next interval</span>
-                    <label class="switch"> <input type="checkbox" id="toggleVoice2Continuous" onchange="currentState.continuous.useVoice2 = this.checked"><span class="slider-switch"></span></label>
-                </div>
-
             </div>
             <!-- ------------- --- ------------- -->
 
@@ -794,7 +801,19 @@
         </div>
     </div>
 
+    <!-- ----------------------------------------------------------------------
+    GENERAL PANEL 
+    ----------------------------------------------------------------------- -->
+    <div class="modal" id="modal_settings_general">
+        <div class="modal-content">
+            <h3>General Settings</h3>
 
+            <button class="button2" id="button_reset_general" style="width:100%;">Reset settings to default</button>
+
+            <button class="button4" id="button_close_general" style="width:100%;">Close</button>
+
+        </div>
+    </div>
 
     <script>
         // localStorage.clear()
@@ -892,8 +911,11 @@
                     },
                     voice: {
                         toggle:      document.getElementById(`toggleVoiceContinuous`),
+                        toggle2:     document.getElementById(`toggleVoice2Continuous`),
                         volume:      document.getElementById(`sliderVoiceContinuousVolume`),
                         volumeLabel: document.getElementById(`sliderLabelVoiceContinuousVolume`),
+                        volume2:      document.getElementById(`sliderVoice2ContinuousVolume`),
+                        volume2Label: document.getElementById(`sliderLabelVoice2ContinuousVolume`),
                         phrase:      document.getElementById(`textVoiceContinuousPhrase`)
                     },
                     visual: {
@@ -921,10 +943,13 @@
                                         2: document.getElementById('sliderLabelPreset2'), 
                                         3: document.getElementById('sliderLabelPreset3'), 
                                         4: document.getElementById('sliderLabelPreset4')},
+                },
+                general: {
+                    modal:       document.getElementById('modal_settings_general'),
+                    button_reset: document.getElementById('button_reset_general'),
+                    button_close: document.getElementById('button_close_general'),
                 }
             },
-
-            // buttonTimer:    document.getElementById('buttonTimer'),
             
             // HR
             buttonHR:       document.getElementById('buttonHR'),
@@ -998,8 +1023,10 @@
                 },
                 continuous: {
                     isEnabled: true,
+                    useVoice2: true,
                     volume: 100,
-                    phrase: 'rest over',
+                    volume2: 100,
+                    phrase: 'interval complete',
                 }
             },
 
@@ -1031,7 +1058,6 @@
             continuous: {
                 isEnabled: false,
                 countdown: 5,
-                useVoice2: false,
                 indexes: [],
             },
             presets: { 1: 40, 2: 60, 3: 90, 4: 120 },
@@ -1050,11 +1076,10 @@
             for (let i = 1; i <= 4; i++) elements.buttonPreset[i].innerText      = currentState.presets[i] + 's';
             for (let i = 1; i <= 4; i++) elements.settings.timer.sliderLabelPreset[i].innerText = currentState.presets[i] + 's';
             for (let i = 1; i <= 4; i++) elements.settings.timer.sliderPreset[i].value          = currentState.presets[i];
-            elements.textHRDisplay.textContent = "aaaa";
+
             if (currentState.continuous.isEnabled) {
                 elements.buttonRest.innerText = "Start";
                 timeRemainingSeconds = 0;
-
                 currentState.continuous.indexes.forEach((btnIndex, stepOrder) => {
                     elements.buttonPreset[btnIndex].classList.add(`selected-step-${stepOrder + 1}`);
                 });
@@ -1063,12 +1088,12 @@
                 timeRemainingSeconds = currentState.presets[currentState.presetIndex];
                 elements.buttonPreset[currentState.presetIndex].classList.add('selected-preset');
             }
+
             
             // ------------- new ------------- 
             elements.settings.timer.toggle.checked           = currentState.continuous.isEnabled;
             elements.settings.timer.countdown.value          = currentState.continuous.countdown;
             elements.settings.timer.countdownLabel.innerText = currentState.continuous.countdown + 's';
-            elements.settings.timer.useVoice2.checked        = currentState.continuous.useVoice2;
             // ------------- --- ------------- 
 
             // block
@@ -1101,7 +1126,6 @@
             elements.settings.start_alarm.visual.color1.value             = currentState.visual.start.color1;
             elements.settings.start_alarm.visual.color2.value             = currentState.visual.start.color2;
 
-
             elements.settings.stop_alarm.audio.toggle.checked               = currentState.audio.stop.isEnabled;
             elements.settings.stop_alarm.audio.volume.value                 = currentState.audio.stop.volume;
             elements.settings.stop_alarm.audio.volumeLabel.innerText        = currentState.audio.stop.volume + '%';
@@ -1126,28 +1150,33 @@
             elements.settings.stop_alarm.visual.color2.value             = currentState.visual.stop.color2;
 
 
-            elements.settings.continuous.audio.toggle.checked               = currentState.audio.continuous.isEnabled;
-            elements.settings.continuous.audio.volume.value                 = currentState.audio.continuous.volume;
-            elements.settings.continuous.audio.volumeLabel.innerText        = currentState.audio.continuous.volume + '%';
-            elements.settings.continuous.audio.duration.value               = currentState.audio.continuous.duration;
-            elements.settings.continuous.audio.durationLabel.innerText      = currentState.audio.continuous.duration + 's';
-            elements.settings.continuous.audio.frequency.value              = currentState.audio.continuous.frequency;
-            elements.settings.continuous.audio.frequencyLabel.innerText     = currentState.audio.continuous.frequency + 'Hz';
-            elements.settings.continuous.audio.pulseInterval.value          = currentState.audio.continuous.pulseInterval;
-            elements.settings.continuous.audio.pulseIntervalLabel.innerText = currentState.audio.continuous.pulseInterval + 'ms';
+            elements.settings.continuous_alarm.audio.toggle.checked               = currentState.audio.continuous.isEnabled;
+            elements.settings.continuous_alarm.audio.volume.value                 = currentState.audio.continuous.volume;
+            elements.settings.continuous_alarm.audio.volumeLabel.innerText        = currentState.audio.continuous.volume + '%';
+            elements.settings.continuous_alarm.audio.duration.value               = currentState.audio.continuous.duration;
+            elements.settings.continuous_alarm.audio.durationLabel.innerText      = currentState.audio.continuous.duration + 's';
+            elements.settings.continuous_alarm.audio.frequency.value              = currentState.audio.continuous.frequency;
+            elements.settings.continuous_alarm.audio.frequencyLabel.innerText     = currentState.audio.continuous.frequency + 'Hz';
+            elements.settings.continuous_alarm.audio.pulseInterval.value          = currentState.audio.continuous.pulseInterval;
+            elements.settings.continuous_alarm.audio.pulseIntervalLabel.innerText = currentState.audio.continuous.pulseInterval + 'ms';
 
-            elements.settings.continuous.voice.toggle.checked        = currentState.voice.continuous.isEnabled;
-            elements.settings.continuous.voice.volume.value          = currentState.voice.continuous.volume;
-            elements.settings.continuous.voice.volumeLabel.innerText = currentState.voice.continuous.volume + '%';
-            elements.settings.continuous.voice.phrase.value          = currentState.voice.continuous.phrase;
+            elements.settings.continuous_alarm.voice.toggle.checked        = currentState.voice.continuous.isEnabled;
+            elements.settings.continuous_alarm.voice.volume.value          = currentState.voice.continuous.volume;
+            elements.settings.continuous_alarm.voice.volumeLabel.innerText = currentState.voice.continuous.volume + '%';
+            elements.settings.continuous_alarm.voice.phrase.value          = currentState.voice.continuous.phrase;
 
-            elements.settings.continuous.visual.toggle.checked           = currentState.visual.continuous.isEnabled;
-            elements.settings.continuous.visual.duration.value           = currentState.visual.continuous.duration;
-            elements.settings.continuous.visual.durationLabel.innerText  = currentState.visual.continuous.duration + 's';
-            elements.settings.continuous.visual.speed.value              = currentState.visual.continuous.speed;
-            elements.settings.continuous.visual.speedLabel.innerText     = currentState.visual.continuous.speed + 'ms';
-            elements.settings.continuous.visual.color1.value             = currentState.visual.continuous.color1;
-            elements.settings.continuous.visual.color2.value             = currentState.visual.continuous.color2;
+            elements.settings.continuous_alarm.visual.toggle.checked           = currentState.visual.continuous.isEnabled;
+            elements.settings.continuous_alarm.visual.duration.value           = currentState.visual.continuous.duration;
+            elements.settings.continuous_alarm.visual.durationLabel.innerText  = currentState.visual.continuous.duration + 's';
+            elements.settings.continuous_alarm.visual.speed.value              = currentState.visual.continuous.speed;
+            elements.settings.continuous_alarm.visual.speedLabel.innerText     = currentState.visual.continuous.speed + 'ms';
+            elements.settings.continuous_alarm.visual.color1.value             = currentState.visual.continuous.color1;
+            elements.settings.continuous_alarm.visual.color2.value             = currentState.visual.continuous.color2;
+
+            elements.settings.continuous_alarm.voice.toggle2.checked = currentState.voice.continuous.useVoice2;
+            elements.settings.continuous_alarm.voice.volume2.value          = currentState.voice.continuous.volume2;
+            elements.settings.continuous_alarm.voice.volume2Label.innerText = currentState.voice.continuous.volume2 + '%';
+            // elements.settings.continuous_alarm.voice.phrase.disabled   = currentState.voice.continuous.useVoice2;
 
             // functions
             selectPreset(currentState.presetIndex);
@@ -1157,6 +1186,7 @@
             updateScroll(!currentState.isScrollActive)
             updateButtons(!currentState.isButtonsActive)
             updateDragToRefresh(!currentState.isRefreshActive)
+
         }
 
         function saveState() {
@@ -1215,8 +1245,7 @@
         }
 
         function updateButtons(isBlocked) {
-            elements.buttonSettings.disabled = isBlocked;
-            elements.buttonTimer.disabled    = isBlocked;
+            elements.settings.button_open.disabled = isBlocked;
             elements.buttonHR.disabled       = isBlocked;
         }
 
@@ -1277,6 +1306,18 @@
                 continuousStepPosition = 0; // Resets the step position for continuous mode
                 for (let i = 1; i <= 4; i++) elements.buttonPreset[i].classList.remove('running-step');
                 stopAllAlerts();   
+
+                if (currentState.continuous.isEnabled) {
+                    elements.buttonRest.innerText = "Start";
+                    timeRemainingSeconds = 0;
+                    currentState.continuous.indexes.forEach((btnIndex, stepOrder) => {
+                        elements.buttonPreset[btnIndex].classList.add(`selected-step-${stepOrder + 1}`);
+                    });
+                } else {
+                    elements.buttonRest.innerText = "Rest";
+                    timeRemainingSeconds = currentState.presets[currentState.presetIndex];
+                    elements.buttonPreset[currentState.presetIndex].classList.add('selected-preset');
+                }
             }
 
             elements.settings.modal.style.display = 'flex';
@@ -1302,7 +1343,6 @@
             // open_settings_menu(); // Remove this line if you prefer going straight back to the main screen
         }
 
-
         // ====================================================================
         // EVENT LISTENERS 
         // ====================================================================
@@ -1322,18 +1362,52 @@
         // Open Start Alarm
         elements.settings.start_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('start_alarm'));
         elements.settings.start_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.start_alarm.modal) close_selected_settings_submodal('start_alarm');});
+        elements.settings.start_alarm.button_test.addEventListener('click', () => {stopAllAlerts(); triggerStartAlert();});
 
         // Open Stop Alarm
         elements.settings.stop_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('stop_alarm'));
         elements.settings.stop_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.stop_alarm.modal) close_selected_settings_submodal('stop_alarm');});
+        elements.settings.stop_alarm.button_test.addEventListener('click', () => {stopAllAlerts(); triggerStopAlert();});
 
         // Open Continuous Alarm
         elements.settings.continuous_alarm.button_close.addEventListener('click', () => close_selected_settings_submodal('continuous_alarm'));
         elements.settings.continuous_alarm.modal.addEventListener('click', (e) => {if (e.target === elements.settings.continuous_alarm.modal) close_selected_settings_submodal('continuous_alarm');});
+        elements.settings.continuous_alarm.button_test.addEventListener('click', () => {stopAllAlerts(); triggerContinuousAlert();});
 
         // Open Timer
         elements.settings.timer.button_close.addEventListener('click', () => close_selected_settings_submodal('timer'));
         elements.settings.timer.modal.addEventListener('click', (e) => {if (e.target === elements.settings.timer.modal) close_selected_settings_submodal('timer');});
+
+        // Open General Settings
+        elements.settings.general.button_close.addEventListener('click', () => close_selected_settings_submodal('general'));
+        elements.settings.general.modal.addEventListener('click', (e) => {if (e.target === elements.settings.general.modal) close_selected_settings_submodal('general');});
+
+        elements.settings.general.button_reset.addEventListener('click', () => {
+            const isConfirmed = confirm("Are you sure you want to reset all settings and workout text to default?");
+            if (!isConfirmed) return;
+
+            // 1. Wipe saved storage
+            localStorage.clear();
+            
+
+            // 2. Deep-clone defaultState back into currentState so nested objects don't share references
+            const freshState = structuredClone(defaultState);
+            Object.keys(currentState).forEach((key) => delete currentState[key]);
+            Object.assign(currentState, freshState);
+            elements.textHRDisplay.textContent = "aaaaaa...";
+
+            // 3. Refresh all inputs, sliders, buttons, and textbox in the UI
+            applyState();
+            // 4. Close the General Settings modal
+            elements.settings.general.modal.style.display = 'none';
+        });
+
+
+        // Toggle switch voice2 disables phrase input
+        // elements.settings.continuous_alarm.voice.toggle2.addEventListener('change', (event) => {
+        //     elements.settings.continuous_alarm.voice.phrase.disabled = event.target.checked;
+        // });
+
 
         // Update the main bottom preset button label
         // for (let i = 1; i <= 4; i++) {
@@ -1695,7 +1769,6 @@
 
             // Update main button text (e.g., "Step 1/2: 40s")
             elements.buttonRest.innerText = `Step ${stepCount}: ${timeRemainingSeconds}s`;
-
             
             countdownInterval = setInterval(() => {
                 timeRemainingSeconds--;
@@ -1705,15 +1778,7 @@
                     // Advance to the next selected button, looping back to 0 after the last one
                     continuousStepPosition = (continuousStepPosition + 1) % sequence.length;
 
-                    triggerStopAlert() 
-
-                    // Voice announcement (e.g., "40 seconds")
-                    if (currentState.continuous.useVoice2 && 'speechSynthesis' in window) {
-                        window.speechSynthesis.cancel();
-                        const utterance = new SpeechSynthesisUtterance(`${currentState.presets[sequence[continuousStepPosition]]} seconds`);
-                        utterance.volume = (currentState.voice?.start?.volume ?? 100) / 100;
-                        window.speechSynthesis.speak(utterance);
-                    }
+                    triggerContinuousAlert() 
 
                     runContinuousStep(stepCount + 1); // Recursive call to start the next step
                 } else {
@@ -1744,33 +1809,61 @@
         }
 
         function triggerStopAlert() {
-            const audioVolume        = parseInt(currentState.audio.stop.volume, 10) / 100;
-            const audioDuration      = parseInt(currentState.audio.stop.duration, 10) || 3;
-            const audioFrequency     = parseInt(currentState.audio.stop.frequency, 10);
-            const audioPulseInterval = parseInt(currentState.audio.stop.pulseInterval, 10);
-            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
-                if (currentState.audio.stop.isEnabled) audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
-            } else {
-                if (currentState.audio.stop.isEnabled) audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
+            if (currentState.audio.stop.isEnabled) {
+                const audioVolume        = parseInt(currentState.audio.stop.volume, 10) / 100;
+                const audioDuration      = parseInt(currentState.audio.stop.duration, 10) || 3;
+                const audioFrequency     = parseInt(currentState.audio.stop.frequency, 10);
+                const audioPulseInterval = parseInt(currentState.audio.stop.pulseInterval, 10);
+                audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
             }
 
-            const voicePhrase = currentState.voice.stop.phrase || "Rest stop";
-            const voiceVolume = parseInt(currentState.voice.stop.volume, 10) / 100;
-            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
-                if (currentState.voice.stop.isEnabled) voiceAlert(voicePhrase, voiceVolume);
-            } else {
-                if (currentState.voice.stop.isEnabled) voiceAlert(voicePhrase, voiceVolume);
+            if (currentState.voice.stop.isEnabled) {
+                const voicePhrase = currentState.voice.stop.phrase || "Rest stop";
+                const voiceVolume = parseInt(currentState.voice.stop.volume, 10) / 100;
+                voiceAlert(voicePhrase, voiceVolume);
+            }
+
+            if (currentState.visual.stop.isEnabled) {
+                const visualColor1    = currentState.visual.stop.color1;
+                const visualColor2    = currentState.visual.stop.color2;
+                const visualFrequency = currentState.visual.stop.speed;
+                const visualDuration  = currentState.visual.stop.duration;
+                visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
+            }
+        }
+
+        function triggerContinuousAlert(stepDurationSeconds = null) {
+            // 1. Audio Alert (checks continuous.useAudio)
+            if (currentState.audio.continuous.isEnabled) {
+                const audioVolume        = parseInt(currentState.audio.continuous.volume, 10) / 100;
+                const audioDuration      = parseInt(currentState.audio.continuous.duration, 10) || 2;
+                const audioFrequency     = parseInt(currentState.audio.continuous.frequency, 10) || 880;
+                const audioPulseInterval = parseInt(currentState.audio.continuous.pulseInterval, 10) || 550;
+                audioAlert(audioVolume, audioDuration, audioFrequency, audioPulseInterval);
+            }
+            // 2. Voice Alert (checks continuous.useVoice and optional useVoice2 for announcing seconds)
+            if (currentState.voice.continuous.isEnabled) {
+                const voicePhrase = currentState.voice.continuous.phrase;
+                const voiceVolume = parseInt(currentState.voice.continuous.volume, 10) / 100;
+                voiceAlert(voicePhrase, voiceVolume);
             }
             
-            const visualColor1    = currentState.visual.stop.color1
-            const visualColor2    = currentState.visual.stop.color2
-            const visualFrequency = currentState.visual.stop.speed
-            const visualDuration  = currentState.visual.stop.duration
-            if (currentState.continuous.isEnabled && !currentState.continuous.useAudio) {
-                if (currentState.visual.stop.isEnabled) visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
-            } else {
-                if (currentState.visual.stop.isEnabled) visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
+            // Voice announcement (e.g., "40 seconds")
+            if (currentState.voice.continuous.useVoice2) {
+                const voicePhrase = `${currentState.presets[1]} seconds`;
+                const voiceVolume = parseInt(currentState.voice.continuous.volume, 10) / 100;
+                voiceAlert(voicePhrase, voiceVolume);
             }
+            
+            // 3. Visual Alert (checks continuous.useVisual)
+            if (currentState.visual.continuous.isEnabled) {
+                const visualColor1    = currentState.visual.continuous.color1;
+                const visualColor2    = currentState.visual.continuous.color2;
+                const visualFrequency = currentState.visual.continuous.speed;
+                const visualDuration  = currentState.visual.continuous.duration;
+                visualAlert(visualColor1, visualColor2, visualFrequency, visualDuration);
+            }
+            
         }
 
         function stopAllAlerts() {
@@ -1874,10 +1967,10 @@
         // ====================================================================
         // INITIALIZATION 
         // ====================================================================
-        // elements.textHRDisplay.textContent = "Initialization...";
+        elements.textHRDisplay.textContent = "Initialization...";
         applyState()
         parseWorkoutHeaders()
-        // elements.textHRDisplay.textContent = "Initialized.";
+        elements.textHRDisplay.textContent = "Initialized.";
 
     </script>
 </body>
